@@ -1,0 +1,28 @@
+# cityflight/google3d — Google Photorealistic 3D Tiles version.
+[area]
+name = "Nishi-Shinjuku, Tokyo"
+center_lat = 35.6910
+center_lon = 139.6944
+size_m = 1000
+ground_ellipsoid_h = 75.0   # first guess; refined from the mesh
+
+[tiles]
+outer_radius_m = 3500       # coarse surroundings so the world has no visible edge
+max_triangles = 4_200_000   # VRAM budget: geometry + BVH
+max_texels = 340_000_000    # VRAM budget: ~1.36 GB as uncompressed RGBA8
+min_sse_px = 3.0            # stop refining below this screen-space error
+max_requests = 20_000       # hard stop per run
+
+[camera]
+min_alt = 95                # meters above ground; exit climbs to 1.15 x max_alt
+max_alt = 205
+clearance = 35.0            # meters from OSM walls during planning
+mesh_clearance = 19.0       # meters from photogrammetry vertices (checked after)
+lens_mm = 24
+
+[render]
+fps = 24
+duration_s = 30
+resolution_x = 1280
+resolution_y = 720
+samples = 24

@@ -12,6 +12,9 @@ config.toml ──► fetch_osm.py ──► prepare_city.py ──► plan_came
                (Overpass API)   (meters, triangles)  (720 poses)        (Blender)           (Cycles, CUDA)       (ffmpeg H.264)
 ```
 
+**Second version:** [`google3d/`](google3d/README.md) flies the same district using
+Google Photorealistic 3D Tiles.
+
 ## Quick start
 
 ```bash

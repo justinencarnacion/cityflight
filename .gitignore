@@ -21,3 +21,6 @@ logs/
 
 # Note: .gitignore cannot filter by file size. Nothing tracked is near
 # 20 MB; check with: git ls-files -z | xargs -0 du -h | sort -h | tail
+
+# Google 3D Tiles cache and anything derived from it: never commit
+google3d/cache/
