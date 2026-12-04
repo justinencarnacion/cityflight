@@ -1,0 +1,23 @@
+# Downloaded tools (Blender tarball, uv) and Python environments
+tools/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Raw OSM download (re-fetch with ./build.sh --force)
+data/raw_osm.json
+
+# Rendered output and logs
+frames/
+preview/
+output/
+logs/
+*.mp4
+
+# Blender files: generated scene and its backups (.blend1, .blend2, ...)
+*.blend
+*.blend[0-9]*
+
+# Note: .gitignore cannot filter by file size. Nothing tracked is near
+# 20 MB; check with: git ls-files -z | xargs -0 du -h | sort -h | tail

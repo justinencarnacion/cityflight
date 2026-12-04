@@ -1,0 +1,40 @@
+# cityflight configuration — edit this file to fly over a different city.
+# Every script reads this file, so it's the only thing you need to change.
+
+[area]
+name = "Nishi-Shinjuku, Tokyo"
+# Center of the area (lat, lon) and the side length of the square in meters.
+# Centered between the Tokyo Metropolitan Government Building and the
+# Shinjuku Station west-exit skyscrapers.
+center_lat = 35.6905
+center_lon = 139.6950
+size_m = 1500
+# Optional: give an explicit bounding box instead [south, west, north, east].
+# If set (4 numbers), it overrides center/size.
+bbox = []
+
+[buildings]
+meters_per_level = 3.2   # used when only building:levels is tagged
+fallback_height = 12.0   # untagged buildings (~4 floors, typical in Tokyo)
+min_height = 3.0
+
+[render]
+fps = 24
+duration_s = 30
+resolution_x = 1280
+resolution_y = 720
+samples = 20            # 24 timed at ~14.4 s/frame (GTX 1050 Ti); 20 leaves margin under 3 h
+denoise = true
+device = "GPU"          # "GPU" (CUDA) or "CPU"
+
+[camera]
+# Flight altitude range (meters above ground). The path is generated
+# automatically between the tallest towers; see build_scene.py.
+min_alt = 60
+max_alt = 260
+lens_mm = 24
+
+[thermal]
+cpu_max_c = 90
+gpu_max_c = 85
+cooldown_s = 60         # how long to wait when too hot before checking again
