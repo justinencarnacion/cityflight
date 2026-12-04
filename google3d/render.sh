@@ -10,8 +10,7 @@ N="$("$PY" -c "import json;print(json.load(open('cache/camera_final.json'))['fra
 have() { ls frames | grep -cE '^[0-9]{4}\.png$' || true; }
 render() {
   "$BLENDER" -b cache/scene.blend --python-exit-code 1 -P ../scripts/render_frames.py -- \
-    --out "$G/frames" "$@" > logs/render_last.log 2>&1
-  local rc=$?; cat logs/render_last.log >> logs/render.log; return $rc
+    --out "$G/frames" "$@" 2>&1 | tee logs/render_last.log >> logs/render.log
 }
 echo "$(date -Is) start, $(have)/$N frames present" >> logs/render.log
 echo GPU > output/render_device.txt
